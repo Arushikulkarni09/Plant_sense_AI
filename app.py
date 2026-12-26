@@ -50,11 +50,12 @@ h1, h2, h3, h4 {
     color: #293c30;
 }
 
+/* HERO BOX */
 .hero {
-    background: linear-gradient(120deg, #103c29, #347653, #6b9560);
+    background: linear-gradient(120deg, #103b28, #205c3c);
     padding: 65px 25px;
     border-radius: 25px;
-    color: #ffffff;
+    color: #ffffff !important;
     text-align: center;
     margin-bottom: 30px;
     animation: appear 1.2s ease;
@@ -64,13 +65,17 @@ h1, h2, h3, h4 {
     color: #ffffff !important;
     font-family: 'Playfair Display', serif;
     font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
 }
 
 .hero p {
-    color: #f3f7e9 !important;
+    color: #ffffff !important;
     font-size: 18px;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 
+/* CARDS */
 .section-card, .book-page {
     background: #ffffff;
     padding: 24px;
@@ -96,6 +101,7 @@ h1, h2, h3, h4 {
     font-size: 25px;
 }
 
+/* BUTTONS */
 div.stButton > button {
     background: linear-gradient(120deg, #1c583b, #367d53);
     color: #ffffff !important;
@@ -112,6 +118,7 @@ div.stButton > button:hover {
     border: 1px solid #d5b76a;
 }
 
+/* SIDEBAR */
 [data-testid="stSidebar"] {
     background: #e5eddf;
 }
@@ -121,22 +128,26 @@ div.stButton > button:hover {
     color: #243d2d !important;
 }
 
+/* INPUTS */
 .stTextInput input, .stTextArea textarea {
     background: #ffffff;
     color: #24382c !important;
     border: 1px solid #b9cdb7;
 }
 
+/* SMALL TEXT */
 .small-note {
     color: #526b56;
     font-size: 13px;
 }
 
+/* ANIMATION */
 @keyframes appear {
     from {opacity: 0; transform: translateY(15px);}
     to {opacity: 1; transform: translateY(0);}
 }
 
+/* MOBILE */
 @media(max-width: 600px) {
     .hero {
         padding: 35px 15px;
@@ -148,6 +159,8 @@ div.stButton > button:hover {
 }
 </style>
 """, unsafe_allow_html=True)
+
+
 
 
 
