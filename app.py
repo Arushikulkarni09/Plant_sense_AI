@@ -34,89 +34,107 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
+    color: #24382c;
 }
 
 .stApp {
-    background: #f3f7ef;
+    background: #f5f5e9;
 }
 
-h1, h2, h3 {
-    color: #194d35;
+h1, h2, h3, h4 {
+    color: #174b35 !important;
+}
+
+.stApp p, .stApp label, .stApp li,
+.stMarkdown, .stMarkdown p {
+    color: #293c30;
 }
 
 .hero {
-    background: linear-gradient(120deg, #103c29, #43875b);
+    background: linear-gradient(120deg, #103c29, #347653, #6b9560);
     padding: 65px 25px;
     border-radius: 25px;
-    color: white;
+    color: #ffffff;
     text-align: center;
     margin-bottom: 30px;
     animation: appear 1.2s ease;
 }
 
 .hero h1 {
-    color: white;
+    color: #ffffff !important;
     font-family: 'Playfair Display', serif;
     font-size: clamp(30px, 5vw, 48px);
 }
 
 .hero p {
-    color: #e4f3e6;
+    color: #f3f7e9 !important;
     font-size: 18px;
 }
 
-@keyframes appear {
-    from {opacity: 0; transform: translateY(15px);}
-    to {opacity: 1; transform: translateY(0);}
+.section-card, .book-page {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid #d4e2ce;
+    box-shadow: 0 4px 15px rgba(30, 70, 45, 0.07);
+    margin-bottom: 15px;
+    color: #263d2e;
 }
 
 .section-card {
-    background: white;
-    padding: 22px;
-    border-radius: 18px;
-    border: 1px solid #e0eadc;
-    margin-bottom: 12px;
     min-height: 150px;
 }
 
 .book-page {
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    border: 1px solid #e0eadc;
     line-height: 1.9;
     font-size: 16px;
 }
 
 .book-heading {
-    color: #286746;
+    color: #236443;
     font-family: 'Playfair Display', serif;
     font-size: 25px;
-    margin-top: 25px;
-    margin-bottom: 8px;
 }
 
 div.stButton > button {
-    background: #286746;
-    color: white;
-    border: none;
+    background: linear-gradient(120deg, #1c583b, #367d53);
+    color: #ffffff !important;
+    border: 1px solid #1c583b;
     border-radius: 11px;
     padding: 10px 15px;
     width: 100%;
+    font-weight: 600;
 }
 
 div.stButton > button:hover {
-    background: #194d35;
-    color: white;
+    background: #123d2b;
+    color: #ffffff !important;
+    border: 1px solid #d5b76a;
 }
 
 [data-testid="stSidebar"] {
-    background: #e1eddf;
+    background: #e5eddf;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #243d2d !important;
+}
+
+.stTextInput input, .stTextArea textarea {
+    background: #ffffff;
+    color: #24382c !important;
+    border: 1px solid #b9cdb7;
 }
 
 .small-note {
-    color: #617b66;
+    color: #526b56;
     font-size: 13px;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
 }
 
 @media(max-width: 600px) {
@@ -130,6 +148,9 @@ div.stButton > button:hover {
 }
 </style>
 """, unsafe_allow_html=True)
+
+
+
 
 
 # =========================================================
