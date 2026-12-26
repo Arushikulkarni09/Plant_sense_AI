@@ -24,147 +24,208 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 HISTORY_FILE = BASE_DIR / "plant_history.json"
 
+
 # =========================================================
-# DESIGN
+# DESIGN - PLANT SENSE AI BOTANICAL THEME
 # =========================================================
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
+:root {
+    --background: #F7F6F0;
+    --surface: #FFFFFF;
+    --sidebar: #E8EEE3;
+    --primary: #547F61;
+    --primary-hover: #41694D;
+    --heading: #293B31;
+    --body: #3F4B43;
+    --border: #DCE5D8;
+    --beige: #F0EBDD;
+}
+
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
-    color: #24382c;
 }
 
-.stApp {
-    background: #f5f5e9;
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--background) !important;
 }
 
-h1, h2, h3, h4 {
-    color: #174b35 !important;
+[data-testid="stHeader"] {
+    background: transparent !important;
 }
 
-.stApp p, .stApp label, .stApp li,
-.stMarkdown, .stMarkdown p {
-    color: #293c30;
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading) !important;
+    font-family: 'Playfair Display', serif !important;
 }
 
-/* HERO BOX */
+p, li, label, .stMarkdown {
+    color: var(--body);
+}
+
+/* Main hero */
 .hero {
-    .hero,
-.hero * {
-    color: #ffffff !important;
-    opacity: 1 !important;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-}
-    background: linear-gradient(120deg, #103b28, #205c3c);
-    padding: 65px 25px;
-    border-radius: 25px;
-    color: #ffffff !important;
+    background: var(--surface) !important;
+    color: var(--heading) !important;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 45px 25px;
     text-align: center;
-    margin-bottom: 30px;
-    animation: appear 1.2s ease;
+    margin-bottom: 25px;
 }
 
-.hero h1 {
-    color: #ffffff !important;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 48px);
-    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+.hero h1, .hero p {
+    color: var(--heading) !important;
 }
 
-.hero p {
-    color: #ffffff !important;
-    font-size: 18px;
-    font-weight: 500;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-}
-
-/* CARDS */
-.section-card, .book-page {
-    background: #ffffff;
-    padding: 24px;
-    border-radius: 18px;
-    border: 1px solid #d4e2ce;
-    box-shadow: 0 4px 15px rgba(30, 70, 45, 0.07);
-    margin-bottom: 15px;
-    color: #263d2e;
-}
-
-.section-card {
-    min-height: 150px;
-}
-
+/* Cards */
+.section-card,
 .book-page {
-    line-height: 1.9;
-    font-size: 16px;
+    background: var(--surface) !important;
+    color: var(--body) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 14px;
+}
+
+.section-card h3,
+.book-heading {
+    color: var(--heading) !important;
+}
+
+.section-card p,
+.book-page p {
+    color: var(--body) !important;
+}
+/* Bright text for Greenpedia book */
+.book-page,
+.book-page p,
+.book-page li,
+.book-page span,
+.book-page div {
+    color: #FFFFFF !important;
+}
+
+.book-page h1,
+.book-page h2,
+.book-page h3,
+.book-page h4 {
+    color: #FFF4D6 !important;
 }
 
 .book-heading {
-    color: #236443;
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
+    color: #FFF4D6 !important;
 }
-
-/* BUTTONS */
-div.stButton > button {
-    background: linear-gradient(120deg, #1c583b, #367d53);
-    color: #ffffff !important;
-    border: 1px solid #1c583b;
-    border-radius: 11px;
-    padding: 10px 15px;
-    width: 100%;
-    font-weight: 600;
-}
-
-div.stButton > button:hover {
-    background: #123d2b;
-    color: #ffffff !important;
-    border: 1px solid #d5b76a;
-}
-
-/* SIDEBAR */
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #e5eddf;
+    background: var(--sidebar) !important;
 }
 
 [data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label {
-    color: #243d2d !important;
+    color: var(--heading) !important;
 }
 
-/* INPUTS */
-.stTextInput input, .stTextArea textarea {
-    background: #ffffff;
-    color: #24382c !important;
-    border: 1px solid #b9cdb7;
+/* Buttons */
+.stButton > button {
+    background: var(--primary) !important;
+    color: white !important;
+    border: 1px solid var(--primary) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
 }
 
-/* SMALL TEXT */
+.stButton > button p,
+.stButton > button span {
+    color: white !important;
+}
+
+.stButton > button:hover {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* Login and information boxes */
+[data-testid="stAlert"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: var(--body) !important;
+}
+
+/* Input fields */
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stNumberInput"] input {
+    background: white !important;
+    color: var(--heading) !important;
+    border: 1px solid #C9D8C6 !important;
+    border-radius: 9px !important;
+}
+
+/* Dropdowns */
+[data-baseweb="select"] > div {
+    background: white !important;
+    color: var(--heading) !important;
+    border-color: #C9D8C6 !important;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    background: white !important;
+    border: 1px dashed #A9BDA5 !important;
+    border-radius: 12px !important;
+    padding: 12px;
+}
+
+/* Dividers and captions */
+hr {
+    border-color: var(--border) !important;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: #657267 !important;
+}
+
 .small-note {
-    color: #526b56;
-    font-size: 13px;
+    color: #657267 !important;
 }
 
-/* ANIMATION */
-@keyframes appear {
-    from {opacity: 0; transform: translateY(15px);}
-    to {opacity: 1; transform: translateY(0);}
-}
-
-/* MOBILE */
-@media(max-width: 600px) {
+/* Mobile */
+@media (max-width: 600px) {
     .hero {
-        padding: 35px 15px;
+        padding: 30px 15px;
     }
 
+    .section-card,
     .book-page {
-        padding: 18px;
+        padding: 16px;
+    }
+
+    .stButton > button {
+        min-height: 44px;
     }
 }
 </style>
 """, unsafe_allow_html=True)
+
+
+
+
+
+
+
 
 
 
@@ -1492,50 +1553,56 @@ elif page == "Greenpedia":
 
 
 
-        st.markdown(
-            '<div class="book-heading">' + T("about") + '</div>',
-            unsafe_allow_html=True
-        )
+        st.markdown(f"""
+        <div style="
+            background: linear-gradient(145deg, #173F30, #24563F);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #527B60;
+            color: #FFFFFF;
+            line-height: 1.8;
+        ">
+            <h2 style="color:#FFF4D6;">📖 {T("about")}</h2>
+            <p style="color:#FFFFFF;">{localize(details["description"])}</p>
 
-        st.write(localize(details["description"]))
+            <h3 style="color:#FFF4D6;">🌱 Plant identity</h3>
+            <p style="color:#FFFFFF;">
+                <b> {T("family")}: </b>{details["family"]}<br>
+                <b> {T("type")}: </b>{localize(details["type"])}<br>
+                <b> {T("origin")}: </b>{localize(details["origin"])}
+            </p>
 
-        st.markdown("### " + localize("Plant identity"))
-        st.markdown(
-            f"**{T('family')}:** {details['family']}  \n"
-            f"**{T('type')}:** {localize(details['type'])}  \n"
-            f"**{T('origin')}:** {localize(details['origin'])}"
-        )
+            <h3 style="color:#FFF4D6;">☀️ Growing conditions</h3>
+            <p style="color:#FFFFFF;">
+                <b>{T("sunlight")}:</b> {localize(details["sunlight"])}<br>
+                <b>{T("watering")}:</b> {localize(details["watering"])}<br>
+                <b>{T("soil")}:</b> {localize(details["soil"])}<br>
+                <b>{T("temperature")}:</b> {localize(details["temperature"])}<br>
+                <b>{T("humidity")}:</b> {localize(details["humidity"])}
+            </p>
 
-        st.markdown("### " + localize("Growing conditions"))
-        st.markdown(
-            f"**{T('sunlight')}:** {localize(details['sunlight'])}  \n"
-            f"**{T('watering')}:** {localize(details['watering'])}  \n"
-            f"**{T('soil')}:** {localize(details['soil'])}  \n"
-            f"**{T('temperature')}:** {localize(details['temperature'])}  \n"
-            f"**{T('humidity')}:** {localize(details['humidity'])}"
-        )
+            <h3 style="color:#FFF4D6;">🌿 Care and maintenance</h3>
+            <p style="color:#FFFFFF;">
+                <b>{T("fertilizer")}:</b> {localize(details["fertilizer"])}<br>
+                <b>{T("maintenance")}:</b> {localize(details["maintenance"])}<br>
+                <b>{T("propagation")}:</b> {localize(details["propagation"])}<br>
+                <b>{T("flowering")}:</b> {localize(details["flowering"])}
+            </p>
 
-        st.markdown("### " + localize("Care and maintenance"))
-        st.markdown(
-            f"**{T('fertilizer')}:** {localize(details['fertilizer'])}  \n"
-            f"**{T('maintenance')}:** {localize(details['maintenance'])}  \n"
-            f"**{T('propagation')}:** {localize(details['propagation'])}  \n"
-            f"**{T('flowering')}:** {localize(details['flowering'])}"
-        )
+            <h3 style="color:#FFF4D6;">🛡️ Plant health</h3>
+            <p style="color:#FFFFFF;">
+                <b>{T("pests")}:</b> {localize(details["pests"])}<br>
+                <b>{T("diseases")}:</b> {localize(details["diseases"])}<br>
+                <b>{T("prevention")}:</b> {localize(details["prevention"])}<br>
+                <b>{T("mistakes")}:</b> {localize(details["mistakes"])}
+            </p>
 
-        st.markdown("### " + localize("Plant health"))
-        st.markdown(
-            f"**{T('pests')}:** {localize(details['pests'])}  \n"
-            f"**{T('diseases')}:** {localize(details['diseases'])}  \n"
-            f"**{T('prevention')}:** {localize(details['prevention'])}  \n"
-            f"**{T('mistakes')}:** {localize(details['mistakes'])}"
-        )
-
-        st.markdown("### " + localize("Did you know?"))
-        st.write(localize(details["facts"]))
+            <h3 style="color:#FFF4D6;">✨ Did you know?</h3>
+            <p style="color:#FFFFFF;">{localize(details["facts"])}</p>
+        </div>
+        """, unsafe_allow_html=True)
 
         st.caption(T("variation"))
-
 # =========================================================
 # AI PLANT SCANNER
 # =========================================================
