@@ -52,6 +52,12 @@ h1, h2, h3, h4 {
 
 /* HERO BOX */
 .hero {
+    .hero,
+.hero * {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
     background: linear-gradient(120deg, #103b28, #205c3c);
     padding: 65px 25px;
     border-radius: 25px;
