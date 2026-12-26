@@ -1087,7 +1087,7 @@ if "welcome_started" not in st.session_state:
 
 if not st.session_state.welcome_started:
 
-    st.components.v1.html("""
+    st.html("""
     <style>
     .greenhouse {
         position: relative;
@@ -1300,7 +1300,7 @@ if not st.session_state.welcome_started:
             </div>
         </div>
     </div>
-    """, height=650, scrolling=False)
+    """)
 
     st.write("")
 
