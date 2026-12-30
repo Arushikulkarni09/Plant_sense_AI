@@ -1,5 +1,6 @@
+
 streamlit==1.69.0
 tensorflow==2.22.1
-numpy==1.26.4
+numpy==2.3.4
 Pillow
 streamlit-authenticator
