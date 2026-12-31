@@ -1783,39 +1783,81 @@ elif page == "Plant Care Assistant":
 
             st.markdown("### 🌿 Plant Care Assistant's Answer")
 
-            if any(word in q for word in ["water", "watering", "thirst"]):
-                st.write(localize(details["watering"]))
+            # Watering questions
+            if any(word in q for word in [
+                "water", "watering", "thirst", "dry soil",
+                "wet soil", "overwater", "underwater"
+            ]):
+                st.write("💧 " + localize(details["watering"]))
+                st.write("Check the soil before watering and make sure excess water can drain.")
 
-            elif any(word in q for word in ["sun", "light", "sunlight"]):
-                st.write(localize(details["sunlight"]))
+            # Sunlight questions
+            elif any(word in q for word in [
+                "sun", "light", "sunlight", "bright", "dark"
+            ]):
+                st.write("☀️ " + localize(details["sunlight"]))
 
-            elif any(word in q for word in ["soil", "pot", "mud"]):
-                st.write(localize(details["soil"]))
+            # Soil questions
+            elif any(word in q for word in [
+                "soil", "pot", "mud", "repot", "drainage"
+            ]):
+                st.write("🌱 " + localize(details["soil"]))
 
-            elif any(word in q for word in ["temperature", "heat", "cold"]):
-                st.write(localize(details["temperature"]))
+            # Temperature questions
+            elif any(word in q for word in [
+                "temperature", "heat", "cold", "hot", "weather"
+            ]):
+                st.write("🌡️ " + localize(details["temperature"]))
 
-            elif any(word in q for word in ["fertilizer", "food", "nutrient"]):
-                st.write(localize(details["fertilizer"]))
+            # Fertilizer questions
+            elif any(word in q for word in [
+                "fertilizer", "food", "nutrient", "compost", "feed"
+            ]):
+                st.write("🌿 " + localize(details["fertilizer"]))
 
-            elif any(word in q for word in ["prune", "cut", "maintenance"]):
-                st.write(localize(details["maintenance"]))
+            # Maintenance questions
+            elif any(word in q for word in [
+                "prune", "cut", "maintenance", "yellow leaf",
+                "yellow leaves", "leaves turning yellow",
+                "brown leaves", "drooping", "wilting"
+            ]):
+                st.write("✂️ " + localize(details["maintenance"]))
+                st.write("Also check the watering and sunlight requirements above.")
 
-            elif any(word in q for word in ["pest", "insect", "bug"]):
-                st.write(localize(details["pests"]))
+            # Pest questions
+            elif any(word in q for word in [
+                "pest", "insect", "bug", "mealybug", "spider mite"
+            ]):
+                st.write("🐛 " + localize(details["pests"]))
 
-            elif any(word in q for word in ["disease", "prevent", "protect"]):
-                st.write(localize(details["prevention"]))
+            # Disease questions
+            elif any(word in q for word in [
+                "disease", "prevent", "protect", "rot", "infection",
+                "fungus", "fungal"
+            ]):
+                st.write("🛡️ " + localize(details["prevention"]))
+                st.write("Common diseases: " + localize(details["diseases"]))
 
-            elif any(word in q for word in ["grow", "propagate", "multiply"]):
-                st.write(localize(details["propagation"]))
+            # Propagation questions
+            elif any(word in q for word in [
+                "grow", "propagate", "multiply", "cutting", "reproduce"
+            ]):
+                st.write("🌱 " + localize(details["propagation"]))
+
+            # General plant questions
+            elif any(word in q for word in [
+                "care", "look after", "healthy", "maintain"
+            ]):
+                st.write("🌿 " + localize(details["description"]))
+                st.write("Watering: " + localize(details["watering"]))
+                st.write("Sunlight: " + localize(details["sunlight"]))
+                st.write("Soil: " + localize(details["soil"]))
 
             else:
                 st.info(
-                    "I can currently answer questions about watering, "
-                    "sunlight, soil, temperature, fertilizer, maintenance, "
-                    "pests, diseases and propagation. "
-                    "Please try asking about one of these topics."
+                    "I don't have a specific answer for that question yet. "
+                    "Try asking about watering, sunlight, soil, temperature, "
+                    "fertilizer, yellow leaves, pests, diseases or propagation."
                 )
 
     st.divider()
@@ -1837,6 +1879,8 @@ elif page == "Plant Care Assistant":
         st.write(localize(details[field]))
 
     st.info(T("variation"))
+
+
 
 
 
