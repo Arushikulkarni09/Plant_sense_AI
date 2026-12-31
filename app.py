@@ -1552,55 +1552,48 @@ elif page == "Greenpedia":
         )
 
 
+        st.markdown(f"## 📖 {T('about')}")
+        st.write(localize(details["description"]))
 
-        st.markdown(f"""
-        <div style="
-            background: linear-gradient(145deg, #173F30, #24563F);
-            padding: 28px;
-            border-radius: 18px;
-            border: 1px solid #527B60;
-            color: #FFFFFF;
-            line-height: 1.8;
-        ">
-            <h2 style="color:#FFF4D6;">📖 {T("about")}</h2>
-            <p style="color:#FFFFFF;">{localize(details["description"])}</p>
+        st.divider()
 
-            <h3 style="color:#FFF4D6;">🌱 Plant identity</h3>
-            <p style="color:#FFFFFF;">
-                <b> {T("family")}: </b>{details["family"]}<br>
-                <b> {T("type")}: </b>{localize(details["type"])}<br>
-                <b> {T("origin")}: </b>{localize(details["origin"])}
-            </p>
+        st.markdown("### 🌱 Plant identity")
+        st.write(f"**{T('family')}:** {details['family']}")
+        st.write(f"**{T('type')}:** {localize(details['type'])}")
+        st.write(f"**{T('origin')}:** {localize(details['origin'])}")
 
-            <h3 style="color:#FFF4D6;">☀️ Growing conditions</h3>
-            <p style="color:#FFFFFF;">
-                <b>{T("sunlight")}:</b> {localize(details["sunlight"])}<br>
-                <b>{T("watering")}:</b> {localize(details["watering"])}<br>
-                <b>{T("soil")}:</b> {localize(details["soil"])}<br>
-                <b>{T("temperature")}:</b> {localize(details["temperature"])}<br>
-                <b>{T("humidity")}:</b> {localize(details["humidity"])}
-            </p>
+        st.divider()
 
-            <h3 style="color:#FFF4D6;">🌿 Care and maintenance</h3>
-            <p style="color:#FFFFFF;">
-                <b>{T("fertilizer")}:</b> {localize(details["fertilizer"])}<br>
-                <b>{T("maintenance")}:</b> {localize(details["maintenance"])}<br>
-                <b>{T("propagation")}:</b> {localize(details["propagation"])}<br>
-                <b>{T("flowering")}:</b> {localize(details["flowering"])}
-            </p>
+        st.markdown("### ☀️ Growing conditions")
+        st.write(f"**{T('sunlight')}:** {localize(details['sunlight'])}")
+        st.write(f"**{T('watering')}:** {localize(details['watering'])}")
+        st.write(f"**{T('soil')}:** {localize(details['soil'])}")
+        st.write(f"**{T('temperature')}:** {localize(details['temperature'])}")
+        st.write(f"**{T('humidity')}:** {localize(details['humidity'])}")
 
-            <h3 style="color:#FFF4D6;">🛡️ Plant health</h3>
-            <p style="color:#FFFFFF;">
-                <b>{T("pests")}:</b> {localize(details["pests"])}<br>
-                <b>{T("diseases")}:</b> {localize(details["diseases"])}<br>
-                <b>{T("prevention")}:</b> {localize(details["prevention"])}<br>
-                <b>{T("mistakes")}:</b> {localize(details["mistakes"])}
-            </p>
+        st.divider()
 
-            <h3 style="color:#FFF4D6;">✨ Did you know?</h3>
-            <p style="color:#FFFFFF;">{localize(details["facts"])}</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("### 🌿 Care and maintenance")
+        st.write(f"**{T('fertilizer')}:** {localize(details['fertilizer'])}")
+        st.write(f"**{T('maintenance')}:** {localize(details['maintenance'])}")
+        st.write(f"**{T('propagation')}:** {localize(details['propagation'])}")
+        st.write(f"**{T('flowering')}:** {localize(details['flowering'])}")
+
+        st.divider()
+
+        st.markdown("### 🛡️ Plant health")
+        st.write(f"**{T('pests')}:** {localize(details['pests'])}")
+        st.write(f"**{T('diseases')}:** {localize(details['diseases'])}")
+        st.write(f"**{T('prevention')}:** {localize(details['prevention'])}")
+        st.write(f"**{T('mistakes')}:** {localize(details['mistakes'])}")
+
+        st.divider()
+
+        st.markdown("### ✨ Did you know?")
+        st.write(localize(details["facts"]))
+
+
+
 
         st.caption(T("variation"))
 # =========================================================
