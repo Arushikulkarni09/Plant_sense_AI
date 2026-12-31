@@ -1554,7 +1554,7 @@ elif page == "Greenpedia":
 
 
         st.markdown(f"""
-        <div style="
+        <div class="book-page" style="
             background: linear-gradient(145deg, #173F30, #24563F);
             padding: 28px;
             border-radius: 18px;
