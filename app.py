@@ -1394,11 +1394,6 @@ with st.sidebar:
     st.markdown("🌱 Growing a greener tomorrow")
     st.caption("Plant Sense AI")
 
-
-# =========================================================
-# HOME
-# =========================================================
-
 # =========================================================
 # HOME
 # =========================================================
@@ -1408,9 +1403,10 @@ if page == "Home":
     st.markdown(
         f"""
         <div class="hero">
-    <h1>🌿 {T("welcome")}</h1>
-    <p>{T("welcome_text")}</p>
-</div>
+            <h1>🌿 {T("welcome")}</h1>
+            <p>{T("welcome_text")}</p>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -1428,7 +1424,12 @@ if page == "Home":
             """,
             unsafe_allow_html=True
         )
-        if st.button(T("scanner"), key="dashboard_scanner", use_container_width=True):
+
+        if st.button(
+            T("scanner"),
+            key="dashboard_scanner",
+            use_container_width=True
+        ):
             st.session_state["dashboard_page"] = 1
             st.rerun()
 
@@ -1442,7 +1443,12 @@ if page == "Home":
             """,
             unsafe_allow_html=True
         )
-        if st.button(T("greenpedia"), key="dashboard_greenpedia", use_container_width=True):
+
+        if st.button(
+            T("greenpedia"),
+            key="dashboard_greenpedia",
+            use_container_width=True
+        ):
             st.session_state["dashboard_page"] = 2
             st.rerun()
 
@@ -1456,13 +1462,21 @@ if page == "Home":
             """,
             unsafe_allow_html=True
         )
-        if st.button(T("assistant"), key="dashboard_assistant", use_container_width=True):
+
+        if st.button(
+            T("assistant"),
+            key="dashboard_assistant",
+            use_container_width=True
+        ):
             st.session_state["dashboard_page"] = 4
             st.rerun()
 
     st.divider()
+
     st.subheader(T("knowledge"))
     st.write(T("knowledge_text"))
+
+
 
 
 # =========================================================
