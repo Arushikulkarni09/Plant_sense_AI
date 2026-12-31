@@ -1779,7 +1779,8 @@ elif page == "Plant Care Assistant":
             st.warning("Please type a question first.")
 
         else:
-            q = question.lower()
+            q = question.lower().strip()
+            q = q.replace("?", "").replace(".", "").replace(",", "")
 
             st.markdown("### 🌿 Plant Care Assistant's Answer")
 
@@ -1853,7 +1854,7 @@ elif page == "Plant Care Assistant":
                 st.write("Sunlight: " + localize(details["sunlight"]))
                 st.write("Soil: " + localize(details["soil"]))
 
-            else:
+            else:s
                 st.info(
                     "I don't have a specific answer for that question yet. "
                     "Try asking about watering, sunlight, soil, temperature, "
